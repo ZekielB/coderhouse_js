@@ -1,75 +1,30 @@
 
-const videos = [
-  {
-    id: 1,
-    nombre: "Chinatown (1974)",
-    precio: 3000,
-    imagen: "img/china.jpg"
-    , alquilado: false
-  },
-  {
-    id: 2,
-    nombre: "Misión Imposible 1 (1996)",
-    precio: 6000,
-    imagen: "img/mi1.jpg"
-    , alquilado: false
-  },
-  {
-    id: 3,
-    nombre: "Gattaca (1997)",
-    precio: 4000,
-    imagen: "img/gataca.jpg"
-    , alquilado: false
-  },
-  {
-    id: 4,
-    nombre: "Jurassic Park (1993)",
-    precio: 5000,
-    imagen: "img/jurassic.jpg"
-    , alquilado: false
-  },
-  {
-    id: 5,
-    nombre: "Nightmare on elm street (1984)",
-    precio: 2500,
-    imagen: "img/freddy.jpg"
-    , alquilado: false
-  },
-  {
-    id: 6,
-    nombre: "Gladiador (2000)",
-    precio: 4000,
-    imagen: "img/gladiador.jpg"
-    , alquilado: false
-  },
- {
-    id: 7,
-    nombre: "Padrino Trilogy (1972)",
-    precio: 13000,
-    imagen: "img/padrino.jpg"
-    , alquilado: false
-  },
-   {
-    id: 8,
-    nombre: "Taxi Driver (1976)",
-    precio: 4000,
-    imagen: "img/taxi.jpg"
-    , alquilado: false
-  },
+//  ARRAY DE VIDEOS
 
+const videos = [
+  { id: 1, nombre: "Tonto y Retonto", precio: 2000, imagen: "img/tonto.jpg", alquilado: false },
+  { id: 2, nombre: "Misión Imposible 1", precio: 2500, imagen: "img/mi1.jpg", alquilado: false },
+  { id: 3, nombre: "Gattaca", precio: 3000, imagen: "img/gataca.jpg", alquilado: false },
+  { id: 4, nombre: "Jurassic Park", precio: 1600, imagen: "img/jurassic.jpg", alquilado: false },
+  { id: 5, nombre: "Gremlins", precio: 2000, imagen: "img/gremlins.jpg", alquilado: false },
+  { id: 6, nombre: "Gladiador", precio: 2100, imagen: "img/gladiador.jpg", alquilado: false },
+  { id: 7, nombre: "Chinatown", precio: 2100, imagen: "img/china.jpg", alquilado: false },
+  { id: 8, nombre: "El padrino trilogia", precio: 6000, imagen: "img/padrino.jpg", alquilado: false },
+  { id: 9, nombre: "Pesadilla en la calle Elm", precio: 6000, imagen: "img/freddy.jpg", alquilado: false },
 ];
+
+
+//  VARIABLES GLOBALES
 
 const videosContainer = document.getElementById("contenedor_videos");
 const carritoContainer = document.getElementById("carrito_contenedor");
 const totalElemento = document.getElementById("total");
-
 let carrito = [];
 
 
+//  RENDERIZAR VIDEOS
 
-
-// Renderizar los videos
-function mostrarVideos(videosArray) {
+function renderVideos(videosArray) {
   videosContainer.innerHTML = "";
 
   videosArray.forEach((video) => {
@@ -85,7 +40,7 @@ function mostrarVideos(videosArray) {
       <h4>Precio: $${video.precio}</h4>
       <p style="color:${colorEstado}; font-weight:bold;">${estado}</p>
       <button class="videoAgregar" data-id="${video.id}" ${video.alquilado ? "disabled" : ""}>
-        ${video.alquilado ? "No disponible" : "Alquilar"}
+        ${video.alquilado ? "No disponible" : "Agregar"}
       </button>
     `;
 
@@ -96,45 +51,55 @@ function mostrarVideos(videosArray) {
 }
 
 
+//  ACTIVAR BOTONES
 
-
-// Activar los botones de agregar
 function activarBotones() {
   const botones = document.querySelectorAll(".videoAgregar");
 
   botones.forEach((boton) => {
     boton.addEventListener("click", (e) => {
-      const id = Number(e.target.dataset.id);
-      const videoSeleccionado = videos.find((v) => v.id === id);
+      try {
+        const id = Number(e.target.dataset.id);
+        const videoSeleccionado = videos.find((v) => v.id === id);
 
-      // Marcar como alquilado
-      videoSeleccionado.alquilado = true;
+        if (!videoSeleccionado) throw new Error("Video no encontrado");
 
-      carrito.push(videoSeleccionado);
-      
-      renderCarrito();
-      guardarDatos();
-      mostrarVideos(videos); // Actualizamos las cards
-      
+        videoSeleccionado.alquilado = true;
+        carrito.push(videoSeleccionado);
+
+        guardarDatos();
+        renderCarrito();
+        renderVideos(videos);
+
+        Swal.fire({
+          icon: "success",
+          title: "Agregado al carrito 🎬",
+          text: `${videoSeleccionado.nombre} fue agregado correctamente.`,
+          timer: 2000,
+          showConfirmButton: false,
+        });
+      } catch (error) {
+        console.error("Error al agregar video:", error);
+        Swal.fire("Error", "⚠️ No se pudo agregar el video.", "error");
+      } finally {
+        console.log("Intento de agregar video completado.");
+      }
     });
   });
-
-
 }
 
 
+//  RENDERIZAR CARRITO con errores
 
-//renderizar carrito 
 function renderCarrito() {
   carritoContainer.innerHTML = "";
 
-  
   if (carrito.length === 0) {
     carritoContainer.innerHTML = "<p>Tu carrito está vacío.</p>";
     totalElemento.textContent = "";
     return;
   }
-  
+
   carrito.forEach((item, index) => {
     const div = document.createElement("div");
     div.classList.add("item-carrito");
@@ -150,10 +115,6 @@ function renderCarrito() {
   calcularTotal();
   activarBotonesEliminar();
 
-
-  /// BTones finales
-
-
   const accionesDiv = document.createElement("div");
   accionesDiv.classList.add("acciones-carrito");
 
@@ -166,104 +127,159 @@ function renderCarrito() {
 
   document.getElementById("vaciar").addEventListener("click", vaciarCarrito);
   document.getElementById("pagar").addEventListener("click", confirmarPago);
-
-
-
 }
 
 
+//  ELIMINAR ITEM
 
-// Eliminar un item del carrito
 function activarBotonesEliminar() {
   const botonesEliminar = document.querySelectorAll(".eliminar");
+
   botonesEliminar.forEach((boton) => {
     boton.addEventListener("click", (e) => {
-      const index = Number(e.target.dataset.index)
+      try {
+        const index = Number(e.target.dataset.index);
+        const videoDevuelto = carrito[index];
+        if (!videoDevuelto) throw new Error("Ítem inválido");
 
-      const videoDevuelto = carrito[index]
-      videoDevuelto.alquilado = false
+        videoDevuelto.alquilado = false;
+        carrito.splice(index, 1);
+        guardarDatos();
+        renderCarrito();
+        renderVideos(videos);
 
-      carrito.splice(index, 1)
-      guardarDatos()
-      renderCarrito()
-      mostrarVideos(videos)
+        Swal.fire({
+          icon: "info",
+          title: "Eliminado del carrito",
+          text: `${videoDevuelto.nombre} fue eliminado.`,
+          timer: 2000,
+          showConfirmButton: false,
+        });
+      } catch (error) {
+        console.error("Error al eliminar ítem:", error);
+        Swal.fire("Error", "⚠️ No se pudo eliminar el ítem.", "error");
+      } finally {
+        console.log("Intento de eliminación finalizado.");
+      }
     });
   });
 }
 
 
+//  VACIAR CARRITO
 
-//confirmacion de pago
-function confirmarPago() {
-  if (carrito.length === 0) {
-    alert("Tu carrito está vacío.");
-    return;
-  }
-
-  const total = carrito.reduce((acc, item) => acc + item.precio, 0);
-  const confirmar = confirm(`El total es $${total}. ¿Deseás confirmar el pago?`);
-
-  if (confirmar) {
-    alert("✅ Pago confirmado. Ya se le traeran las peliculas");
-    carrito = [];
-    renderCarrito();
-    limpiarDatos();
-    mostrarVideos(videos);
-  }
-  
-}
-
-
-// Calcular el total
-function calcularTotal() {
-  const total = carrito.reduce((acc, item) => acc + item.precio, 0)
-  totalElemento.textContent = `Total: $${total}`
-}
-
-//botones finales
-
-
-// vaciar carro
 function vaciarCarrito() {
-  carrito.forEach(item => {
-    const video = videos.find(v => v.id === item.id)
-    video.alquilado = false
+  Swal.fire({
+    title: "¿Vaciar carrito?",
+    text: "Se eliminarán todas las películas.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Sí, vaciar",
+    cancelButtonText: "Cancelar",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      try {
+        carrito.forEach(item => {
+          const video = videos.find(v => v.id === item.id);
+          if (video) video.alquilado = false;
+        });
+        carrito = [];
+        limpiarDatos();
+        renderCarrito();
+        renderVideos(videos);
+
+        Swal.fire("Listo", "Carrito vaciado.", "success");
+      } catch (error) {
+        console.error("Error al vaciar carrito:", error);
+        Swal.fire("Error", "⚠️ No se pudo vaciar el carrito.", "error");
+      }
+    }
   });
-  carrito = []
-  renderCarrito()
-  limpiarDatos()
-  mostrarVideos(videos)
 }
 
-cargarDatos();
-renderCarrito();
-mostrarVideos(videos);
-// Iniciar
+
+//  CONFIRMAR PAGO
+
+function confirmarPago() {
+  try {
+    if (carrito.length === 0) throw new Error("El carrito está vacío.");
+
+    const total = carrito.reduce((acc, item) => acc + item.precio, 0);
+
+    Swal.fire({
+      title: "Confirmar pago",
+      text: `El total es $${total}. ¿Deseás confirmar el pago?`,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Pagar",
+      cancelButtonText: "Cancelar",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          icon: "success",
+          title: "✅ Pago confirmado",
+          text: "¡Disfrutá tus películas!",
+          timer: 2500,
+          showConfirmButton: false,
+        });
+        carrito = [];
+        limpiarDatos();
+        renderCarrito();
+        renderVideos(videos);
+      }
+    });
+  } catch (error) {
+    console.error("Error durante el pago:", error);
+    Swal.fire("Error", "⚠️ No se pudo completar el pago.", "error");
+  } finally {
+    console.log("Proceso de pago finalizado.");
+  }
+}
 
 
-// Guardar datos en localStorage
+//  LOCALSTORAGE ////
+
 function guardarDatos() {
-  localStorage.setItem("videos", JSON.stringify(videos));
-  localStorage.setItem("carrito", JSON.stringify(carrito));
+  try {
+    localStorage.setItem("videos", JSON.stringify(videos));
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+  } catch (error) {
+    console.error("Error al guardar datos:", error);
+    Swal.fire("Error", "⚠️ No se pudo guardar el estado.", "error");
+  }
 }
 
-// Cargar datos del localStorage (si existen)
 function cargarDatos() {
-  const videosGuardados = JSON.parse(localStorage.getItem("videos"));
-  const carritoGuardado = JSON.parse(localStorage.getItem("carrito"));
+  try {
+    const videosGuardados = JSON.parse(localStorage.getItem("videos"));
+    const carritoGuardado = JSON.parse(localStorage.getItem("carrito"));
 
-  if (videosGuardados) {
-    // copiamos los datos guardados en el array original
-    videos.splice(0, videos.length, ...videosGuardados);
-  }
-
-  if (carritoGuardado) {
-    carrito = carritoGuardado;
+    if (videosGuardados) videos.splice(0, videos.length, ...videosGuardados);
+    if (carritoGuardado) carrito = carritoGuardado;
+  } catch (error) {
+    console.error("Error al cargar datos:", error);
+    Swal.fire("Error", "⚠️ Error al cargar datos guardados.", "error");
+  } finally {
+    console.log("Carga de datos completada.");
   }
 }
 
-// Limpiar datos después de pagar
 function limpiarDatos() {
   localStorage.removeItem("videos");
   localStorage.removeItem("carrito");
 }
+
+
+//  TOTAL DE LOS VIDEOS ///
+
+function calcularTotal() {
+  const total = carrito.reduce((acc, item) => acc + item.precio, 0);
+  totalElemento.textContent = `Total: $${total}`;
+}
+
+// =======================
+//  INICIAR APP
+// =======================
+cargarDatos();
+renderCarrito();
+renderVideos(videos);

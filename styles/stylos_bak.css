@@ -1,0 +1,178 @@
+/* -------------------- */
+/* FUENTE Y BASE GLOBAL */
+/* -------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background-color: #030712;
+  color: #e0eaff;
+  min-height: 100vh;
+  padding: 20px;
+  letter-spacing: 1px;
+}
+
+/* -------------------- */
+/* HEADER Y LOGO        */
+/* -------------------- */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+header img {
+  width: 80px;
+  height: 80px;
+  animation: girar 6s linear infinite;
+  filter: drop-shadow(0 0 8px #00bfff);
+}
+
+@keyframes girar {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+header h1 {
+  font-size: 18px;
+  text-shadow: 0 0 10px #00bfff, 0 0 20px #0077ff;
+  color: #b3d9ff;
+}
+
+/* -------------------- */
+/* GRID DE VIDEOS       */
+/* -------------------- */
+
+#contenedor_videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: linear-gradient(145deg, #0a0f1f, #050810);
+  border: 2px solid #00bfff55;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px #0077ff33;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00bfffaa;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 10px #00bfff55;
+}
+
+.card h3 {
+  font-size: 11px;
+  color: #eaf6ff;
+  text-shadow: 0 0 5px #00bfff;
+  margin-bottom: 8px;
+}
+
+.card h4 {
+  font-size: 10px;
+  color: #99caff;
+  margin-bottom: 10px;
+}
+
+.card button {
+  background: #00bfff;
+  color: #000;
+  font-family: inherit;
+  font-size: 10px;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.card button:hover {
+  background: #33ccff;
+  transform: scale(1.05);
+}
+
+
+
+.card .sinopsis {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 20, 0.95);
+  color: #66d9ff;
+  font-size: 8px;
+  padding: 15px;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.card:hover .sinopsis {
+  display: flex;
+}
+
+
+
+#carritoContainer {
+  margin-top: 40px;
+  padding: 20px;
+  border-top: 2px dashed #00bfff66;
+  color: #cce6ff;
+  font-size: 10px;
+}
+
+
+
+#pagarBtn {
+  background: #33ccff;
+  color: #000;
+  font-size: 10px;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s;
+  box-shadow: 0 0 10px #00bfff55;
+}
+
+#pagarBtn:hover {
+  background: #00aaff;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #00bfff;
+}
+
+
+/* const videos = [
+  { id: 1, nombre: "Tonto y Retonto", precio: 2000, imagen: "img/tonto.jpg", alquilado: false },
+  { id: 2, nombre: "Misión Imposible 1", precio: 2500, imagen: "img/mi1.jpg", alquilado: false },
+  { id: 3, nombre: "Gattaca", precio: 3000, imagen: "img/gataca.jpg", alquilado: false },
+  { id: 4, nombre: "Jurassic Park", precio: 1600, imagen: "img/jurassic.jpg", alquilado: false },
+  { id: 5, nombre: "Gremlins", precio: 2000, imagen: "img/gremlins.jpg", alquilado: false },
+  { id: 6, nombre: "Gladiador", precio: 2100, imagen: "img/gladiador.jpg", alquilado: false },
+  { id: 7, nombre: "Chinatown", precio: 2100, imagen: "img/china.jpg", alquilado: false },
+  { id: 8, nombre: "El padrino trilogia", precio: 6000, imagen: "img/padrino.jpg", alquilado: false },
+  { id: 9, nombre: "Pesadilla en la calle Elm", precio: 6000, imagen: "img/freddy.jpg", alquilado: false },
+]; */
